@@ -27,29 +27,22 @@ import stoneLogo from '../assets/icons/stone.svg';
 import bradescoLogo from '../assets/icons/bradesco.svg';
 import globoLogo from '../assets/icons/globo.svg';
 
+const partnerLogos: Record<string, string> = {
+  'Siemens Energy': siemensLogo,
+  'Renner': rennerLogo,
+  'Bosch': boschLogo,
+  'Raízen': raizenLogo,
+  'Ambev': ambevLogo,
+  'Stone': stoneLogo,
+  'Bradesco': bradescoLogo,
+  'TV Globo': globoLogo,
+};
+
 const PartnerLogo: React.FC<{ name: string }> = ({ name }) => {
   const defaultImgClasses = "h-7 sm:h-8 max-w-[85%] object-contain transition-all duration-300 filter grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100";
-  
-  switch (name) {
-    case 'Siemens Energy':
-      return <img src={siemensLogo} className={defaultImgClasses} alt="Siemens Energy" />;
-    case 'Renner':
-      return <img src={rennerLogo} className={defaultImgClasses} alt="Renner" />;
-    case 'Bosch':
-      return <img src={boschLogo} className={defaultImgClasses} alt="Bosch" />;
-    case 'Raízen':
-      return <img src={raizenLogo} className={defaultImgClasses} alt="Raízen" />;
-    case 'Ambev':
-      return <img src={ambevLogo} className={defaultImgClasses} alt="Ambev" />;
-    case 'Stone':
-      return <img src={stoneLogo} className={defaultImgClasses} alt="Stone" />;
-    case 'Bradesco':
-      return <img src={bradescoLogo} className={defaultImgClasses} alt="Bradesco" />;
-    case 'TV Globo':
-      return <img src={globoLogo} className={defaultImgClasses} alt="TV Globo" />;
-    default:
-      return <span className="text-slate-700 font-bold">{name}</span>;
-  }
+  const src = partnerLogos[name];
+  if (!src) return <span className="text-slate-700 font-bold">{name}</span>;
+  return <img src={src} loading="lazy" decoding="async" className={defaultImgClasses} alt={name} />;
 };
 
 export const PartnersSection: React.FC = () => {
@@ -71,7 +64,7 @@ export const PartnersSection: React.FC = () => {
           <Toggle activeTab={activeTab} onChange={setActiveTab} />
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {activeTab === 'mej' ? (
             /* CONTAINER M.E.J */
             <motion.div
@@ -84,9 +77,9 @@ export const PartnersSection: React.FC = () => {
             >
               {/* Header MEJ */}
               <div className="text-center max-w-[800px] px-4">
-                <h1 className="text-nuca-primary-dark font-rubik text-3xl sm:text-4xl font-bold mb-4 leading-tight">
+                <h2 className="text-nuca-primary-dark font-rubik text-3xl sm:text-4xl font-bold mb-4 leading-tight">
                   Potencialize o impacto da sua EJ com o NuCa
-                </h1>
+                </h2>
                 <p className="text-nuca-text-dark-grey font-rubik text-lg sm:text-xl font-normal leading-relaxed">
                   Conecte-se com os melhores talentos jovens da região e fortaleça sua presença no ecossistema empreendedor através do{' '}
                   <span className="text-nuca-secondary font-semibold">Núcleo Campinas.</span>
@@ -129,7 +122,7 @@ export const PartnersSection: React.FC = () => {
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-nuca-secondary/15 backdrop-blur-[1px] rotate-[-1.5deg] border-l border-r border-dashed border-nuca-secondary/20 pointer-events-none" />
                   
                   <div className="w-12 h-12 rounded-full bg-nuca-secondary/10 flex items-center justify-center mb-5">
-                    <img src={shieldIcon} className="h-6 w-6" alt="Suporte" />
+                    <img src={shieldIcon} loading="lazy" decoding="async" className="h-6 w-6" alt="Suporte" />
                   </div>
                   <h3 className="text-nuca-primary-dark font-rubik text-xl font-bold mb-3">
                     Segurança e Suporte ao Selo EJ
@@ -149,7 +142,7 @@ export const PartnersSection: React.FC = () => {
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-nuca-secondary/15 backdrop-blur-[1px] rotate-[1deg] border-l border-r border-dashed border-nuca-secondary/20 pointer-events-none" />
                   
                   <div className="w-12 h-12 rounded-full bg-nuca-secondary/10 flex items-center justify-center mb-5">
-                    <img src={groupIcon} className="h-6 w-6" alt="Rede" />
+                    <img src={groupIcon} loading="lazy" decoding="async" className="h-6 w-6" alt="Rede" />
                   </div>
                   <h3 className="text-nuca-primary-dark font-rubik text-xl font-bold mb-3">
                     Conexão com a Rede Campinas
@@ -169,7 +162,7 @@ export const PartnersSection: React.FC = () => {
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-nuca-secondary/15 backdrop-blur-[1px] rotate-[-0.5deg] border-l border-r border-dashed border-nuca-secondary/20 pointer-events-none" />
                   
                   <div className="w-12 h-12 rounded-full bg-nuca-secondary/10 flex items-center justify-center mb-5">
-                    <img src={domainIcon} className="h-6 w-6" alt="Representatividade" />
+                    <img src={domainIcon} loading="lazy" decoding="async" className="h-6 w-6" alt="Representatividade" />
                   </div>
                   <h3 className="text-nuca-primary-dark font-rubik text-xl font-bold mb-3">
                     Representatividade Institucional
@@ -197,7 +190,7 @@ export const PartnersSection: React.FC = () => {
 
                       <div className="flex gap-6 sm:gap-10 max-[550px]:flex-col max-[550px]:w-full">
                         <Card variant="impact" className="w-[200px] h-[140px] rounded-2xl border-slate-100 flex flex-col justify-center items-start p-6">
-                          <img src={predioIcon} className="h-6 w-6 mb-2" alt="EJs" />
+                          <img src={predioIcon} loading="lazy" decoding="async" className="h-6 w-6 mb-2" alt="EJs" />
                           <p className="text-slate-500 font-rubik text-xs font-semibold uppercase tracking-wider">
                             EJs federadas
                           </p>
@@ -207,7 +200,7 @@ export const PartnersSection: React.FC = () => {
                         </Card>
 
                         <Card variant="impact" className="w-[200px] h-[140px] rounded-2xl border-slate-100 flex flex-col justify-center items-start p-6">
-                          <img src={dinheiroIcon} className="h-6 w-6 mb-2" alt="Faturamento" />
+                          <img src={dinheiroIcon} loading="lazy" decoding="async" className="h-6 w-6 mb-2" alt="Faturamento" />
                           <p className="text-slate-500 font-rubik text-xs font-semibold uppercase tracking-wider">
                             Faturamento
                           </p>
@@ -217,7 +210,7 @@ export const PartnersSection: React.FC = () => {
                         </Card>
 
                         <Card variant="impact" className="w-[200px] h-[140px] rounded-2xl border-slate-100 flex flex-col justify-center items-start p-6">
-                          <img src={calendarioIcon} className="h-6 w-6 mb-2" alt="Anos" />
+                          <img src={calendarioIcon} loading="lazy" decoding="async" className="h-6 w-6 mb-2" alt="Anos" />
                           <p className="text-slate-500 font-rubik text-xs font-semibold uppercase tracking-wider">
                             Anos de Impacto
                           </p>
@@ -287,9 +280,9 @@ export const PartnersSection: React.FC = () => {
             >
               {/* Header Parceiros */}
               <div className="text-center max-w-[800px] px-4">
-                <h1 className="text-nuca-primary-dark font-rubik text-3xl sm:text-4xl font-bold mb-4 leading-tight">
+                <h2 className="text-nuca-primary-dark font-rubik text-3xl sm:text-4xl font-bold mb-4 leading-tight">
                   Conecte sua marca com os talentos que liderarão o futuro do mercado
-                </h1>
+                </h2>
                 <p className="text-nuca-text-dark-grey font-rubik text-lg sm:text-xl font-normal leading-relaxed">
                   Conecte sua marca aos talentos que liderarão o{' '}
                   <span className="text-nuca-primary font-semibold">futuro do mercado.</span>
@@ -332,7 +325,7 @@ export const PartnersSection: React.FC = () => {
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-nuca-primary/15 backdrop-blur-[1px] rotate-[-1deg] border-l border-r border-dashed border-nuca-primary/20 pointer-events-none" />
                   
                   <div className="w-12 h-12 rounded-full bg-nuca-primary/10 flex items-center justify-center mb-5">
-                    <img src={personSearchIcon} className="h-6 w-6" alt="Acesso a Talentos" />
+                    <img src={personSearchIcon} loading="lazy" decoding="async" className="h-6 w-6" alt="Acesso a Talentos" />
                   </div>
                   <h3 className="text-nuca-primary-dark font-rubik text-xl font-bold mb-3">
                     Acesso a Talentos de Alta Performance
@@ -352,7 +345,7 @@ export const PartnersSection: React.FC = () => {
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-nuca-primary/15 backdrop-blur-[1px] rotate-[1.5deg] border-l border-r border-dashed border-nuca-primary/20 pointer-events-none" />
                   
                   <div className="w-12 h-12 rounded-full bg-nuca-primary/10 flex items-center justify-center mb-5">
-                    <img src={megafoneIcon} className="h-6 w-6" alt="Marca Empregadora" />
+                    <img src={megafoneIcon} loading="lazy" decoding="async" className="h-6 w-6" alt="Marca Empregadora" />
                   </div>
                   <h3 className="text-nuca-primary-dark font-rubik text-xl font-bold mb-3">
                     Fortalecimento de Marca Empregadora
@@ -372,7 +365,7 @@ export const PartnersSection: React.FC = () => {
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-nuca-primary/15 backdrop-blur-[1px] rotate-[-1.5deg] border-l border-r border-dashed border-nuca-primary/20 pointer-events-none" />
                   
                   <div className="w-12 h-12 rounded-full bg-nuca-primary/10 flex items-center justify-center mb-5">
-                    <img src={schoolIcon} className="h-6 w-6" alt="Educação" />
+                    <img src={schoolIcon} loading="lazy" decoding="async" className="h-6 w-6" alt="Educação" />
                   </div>
                   <h3 className="text-nuca-primary-dark font-rubik text-xl font-bold mb-3">
                     Impacto na Educação Brasileira
@@ -411,21 +404,21 @@ export const PartnersSection: React.FC = () => {
                   {/* Coluna de Textos */}
                   <div className="flex flex-col gap-6 md:gap-8 w-full max-w-[480px] justify-between">
                     <div className="text-right max-[768px]:text-center">
-                      <h4 className="text-nuca-primary-dark font-rubik text-lg md:text-xl font-bold mb-2">Visibilidade & Posicionamento</h4>
+                      <h3 className="text-nuca-primary-dark font-rubik text-lg md:text-xl font-bold mb-2">Visibilidade & Posicionamento</h3>
                       <p className="text-slate-600 font-rubik text-sm md:text-base leading-relaxed">
                         Amplie sua visibilidade e posicione sua marca como referência no ecossistema empreendedor universitário.
                       </p>
                     </div>
 
                     <div className="text-right max-[768px]:text-center">
-                      <h4 className="text-nuca-primary-dark font-rubik text-lg md:text-xl font-bold mb-2">Impulsione sua Força</h4>
+                      <h3 className="text-nuca-primary-dark font-rubik text-lg md:text-xl font-bold mb-2">Impulsione sua Força</h3>
                       <p className="text-slate-600 font-rubik text-sm md:text-base leading-relaxed">
                         Encontre os talentos ideais e impulsione sua força de trabalho com a nova geração de profissionais.
                       </p>
                     </div>
 
                     <div className="text-right max-[768px]:text-center">
-                      <h4 className="text-nuca-primary-dark font-rubik text-lg md:text-xl font-bold mb-2">Conexões Autênticas</h4>
+                      <h3 className="text-nuca-primary-dark font-rubik text-lg md:text-xl font-bold mb-2">Conexões Autênticas</h3>
                       <p className="text-slate-600 font-rubik text-sm md:text-base leading-relaxed">
                         Crie conexões autênticas e inspire a próxima geração de líderes, gerando engajamento profundo com sua marca.
                       </p>
@@ -434,7 +427,7 @@ export const PartnersSection: React.FC = () => {
 
                   {/* Coluna da Imagem (Sempre esticada para ter a altura exata da coluna de textos, contendo a imagem em escala proporcional) */}
                   <div className="w-[50px] sm:w-[70px] md:w-[90px] shrink-0 flex justify-center items-center py-2 max-[768px]:rotate-90 max-[768px]:w-[40px] max-[768px]:py-4">
-                    <img src={jornadaIcon} className="h-full max-h-[300px] md:max-h-[360px] w-auto object-contain md:scale-105" alt="Jornada Icon" />
+                    <img src={jornadaIcon} loading="lazy" decoding="async" className="h-full max-h-[300px] md:max-h-[360px] w-auto object-contain md:scale-105" alt="" />
                   </div>
                 </div>
               </div>

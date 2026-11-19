@@ -194,8 +194,10 @@ export const ContactSection: React.FC = () => {
           <motion.img
             src={canarioImg}
             alt="Canário NuCa"
-            initial={{ opacity: 0, x: isMobile ? 80 : 250 }}
-            whileInView={{ opacity: 1, x: isMobile ? 0 : 80 }}
+            loading="lazy"
+            decoding="async"
+            initial={{ x: isMobile ? 80 : 250 }}
+            whileInView={{ x: isMobile ? 0 : 80 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="w-[130%] max-w-[620px] object-contain origin-center max-[884px]:w-[70%] max-[480px]:w-[85%]"

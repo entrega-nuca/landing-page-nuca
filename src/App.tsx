@@ -1,41 +1,29 @@
-import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { AboutSection } from './components/AboutSection';
-import { ServicesSection } from './components/ServicesSection';
-import { PartnersSection } from './components/PartnersSection';
-import { UniversitiesSection } from './components/UniversitiesSection';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
+import { useEffect, type ComponentType } from 'react';
+import { getRoute, type RoutePath } from './seo/routes';
+import { HomePage } from './pages/HomePage';
+import { EmpresasJunioresPage } from './pages/EmpresasJunioresPage';
+import { OQueEEmpresaJuniorPage } from './pages/OQueEEmpresaJuniorPage';
+import { ContrateEmpresaJuniorPage } from './pages/ContrateEmpresaJuniorPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
-function App() {
-  return (
-    <div className="relative w-full min-h-screen bg-white font-rubik antialiased selection:bg-nuca-secondary selection:text-white">
-      {/* Cabeçalho Fixo */}
-      <Header />
+// Roteamento simples por caminho: cada página é pré-renderizada em seu próprio
+// HTML (scripts/prerender.mjs) e a navegação entre páginas usa <a href> normais.
+const pages: Record<RoutePath, ComponentType> = {
+  '/': HomePage,
+  '/empresas-juniores': EmpresasJunioresPage,
+  '/o-que-e-empresa-junior': OQueEEmpresaJuniorPage,
+  '/contrate-uma-empresa-junior': ContrateEmpresaJuniorPage,
+  '/404': NotFoundPage,
+};
 
-      {/* Seções Principais da Landing Page */}
-      <main>
-        {/* Seção 1: Hero */}
-        <HeroSection />
+function App({ path }: { path: RoutePath }) {
+  // Em desenvolvimento o <head> não é pré-renderizado: ajusta ao menos o título.
+  useEffect(() => {
+    if (import.meta.env.DEV) document.title = getRoute(path).title;
+  }, [path]);
 
-        {/* Seção 2: Quem somos & Onde estamos */}
-        <AboutSection />
-
-        {/* Seção 3: Serviços e Áreas de atuação */}
-        <ServicesSection />
-        {/* Seção 4: Parceiros (MEJ & Empresas) */}
-        <PartnersSection />
-        {/* Seção de Universidades Parceiras */}
-        <UniversitiesSection />
-
-        {/* Seção 5: Entre em contato */}
-        <ContactSection />
-      </main>
-
-      {/* Rodapé */}
-      <Footer />
-    </div>
-  );
+  const Page = pages[path];
+  return <Page />;
 }
 
 export default App;

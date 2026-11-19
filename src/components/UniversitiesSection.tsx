@@ -2,39 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import papelTexture from '../assets/texturas/textura-de-papel-branco-2.webp';
 
-// Importações estáticas dos logotipos para garantir que o Vite empacote e carregue todos com sucesso
-import unicampLogo from '../assets/universidades-parceiras/unicamp.webp';
-import ufscarLogo from '../assets/universidades-parceiras/ufscar.webp';
-import uspLogo from '../assets/universidades-parceiras/usp.webp';
-import unespLogo from '../assets/universidades-parceiras/unesp.webp';
-import mackenzieLogo from '../assets/universidades-parceiras/mackenzie.webp';
-import facampLogo from '../assets/universidades-parceiras/facamp.webp';
-import ifspLogo from '../assets/universidades-parceiras/ifsp.webp';
-import mandicLogo from '../assets/universidades-parceiras/mandic.webp';
-import fmjLogo from '../assets/universidades-parceiras/fmj.webp';
-import fkbLogo from '../assets/universidades-parceiras/fkb.webp';
-import fesbLogo from '../assets/universidades-parceiras/fesb.webp';
-
-interface University {
-  id: string;
-  shortName: string;
-  fullName: string;
-  logo: string;
-}
-
-const universities: University[] = [
-  { id: 'unicamp', shortName: 'UNICAMP', fullName: 'Universidade Estadual de Campinas', logo: unicampLogo },
-  { id: 'ufscar', shortName: 'UFSCar', fullName: 'Universidade Federal de São Carlos', logo: ufscarLogo },
-  { id: 'usp', shortName: 'USP', fullName: 'Universidade de São Paulo', logo: uspLogo },
-  { id: 'unesp', shortName: 'UNESP', fullName: 'Universidade Estadual Paulista', logo: unespLogo },
-  { id: 'mackenzie', shortName: 'Mackenzie', fullName: 'Universidade Presbiteriana Mackenzie', logo: mackenzieLogo },
-  { id: 'facamp', shortName: 'FACAMP', fullName: 'Faculdades de Campinas', logo: facampLogo },
-  { id: 'ifsp', shortName: 'IFSP', fullName: 'Instituto Federal de São Paulo', logo: ifspLogo },
-  { id: 'mandic', shortName: 'SLMandic', fullName: 'Faculdade São Leopoldo Mandic', logo: mandicLogo },
-  { id: 'fmj', shortName: 'FMJ', fullName: 'Faculdade de Medicina de Jundiaí', logo: fmjLogo },
-  { id: 'fkb', shortName: 'FKB', fullName: 'Fundação Karnig Bazarian', logo: fkbLogo },
-  { id: 'fesb', shortName: 'FESB', fullName: 'Fundação de Ensino Superior de Bragança Paulista', logo: fesbLogo },
-];
+import { universities } from '../data/universities';
 
 export const UniversitiesSection: React.FC = () => {
   // Acompanhar quais imagens falharam no carregamento para exibir o fallback de texto
@@ -44,11 +12,10 @@ export const UniversitiesSection: React.FC = () => {
     setImageErrors((prev) => ({ ...prev, [id]: true }));
   };
 
-  // Variantes de animação para os cards
+  // Variantes de animação para os cards (sem opacity: 0 inicial no SSR)
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
-      opacity: 1,
       transition: {
         staggerChildren: 0.08,
       },
@@ -56,9 +23,8 @@ export const UniversitiesSection: React.FC = () => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { y: 20 },
     visible: {
-      opacity: 1,
       y: 0,
       transition: {
         type: 'spring' as const,
@@ -81,8 +47,8 @@ export const UniversitiesSection: React.FC = () => {
         {/* Cabeçalho da Seção */}
         <div className="text-center max-w-[800px] mb-16">
           <motion.span 
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: -10 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="text-nuca-secondary text-sm font-bold uppercase tracking-widest block mb-3"
@@ -90,8 +56,8 @@ export const UniversitiesSection: React.FC = () => {
             Presença Acadêmica
           </motion.span>
           <motion.h2 
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: -10 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-[#131516] font-rubik text-3xl sm:text-4xl font-semibold mb-4 leading-tight"
@@ -99,8 +65,8 @@ export const UniversitiesSection: React.FC = () => {
             De onde vêm nossos talentos?
           </motion.h2>
           <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 10 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-nuca-text-dark-grey font-rubik text-lg sm:text-xl font-normal leading-relaxed"
@@ -134,7 +100,9 @@ export const UniversitiesSection: React.FC = () => {
                 {!hasError ? (
                   <img
                     src={uni.logo}
-                    alt={`Logo ${uni.shortName}`}
+                    alt={`${uni.fullName} (${uni.shortName})`}
+                    loading="lazy"
+                    decoding="async"
                     onError={() => handleImageError(uni.id)}
                     className="max-w-full max-h-[70px] object-contain transition-all duration-300 group-hover:scale-105 filter grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100"
                   />

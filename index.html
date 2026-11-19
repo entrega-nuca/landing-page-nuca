@@ -2,13 +2,94 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon-nuca.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Núcleo Campinas | Potencializando o Movimento Empresa Júnior</title>
-    <meta name="description" content="O Núcleo Campinas conecta, representa e desenvolve as Empresas Juniores da região de Campinas, gerando impacto de mercado e formando lideranças comprometidas." />
+
+    <!--app-head-->
+    <meta name="author" content="Núcleo Campinas" />
+    <meta name="theme-color" content="#023C65" />
+
+    <!-- Fontes Google Fonts (preconnect + stylesheet sem @import bloqueante no CSS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" />
+
+    <!-- Ícones -->
+    <link rel="icon" type="image/svg+xml" href="/favicon-nuca.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph (WhatsApp, LinkedIn, Facebook) -->
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Núcleo Campinas" />
+    <meta property="og:image" content="https://nucleocampinas.org/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Núcleo Campinas: Empresas Juniores de Campinas e Região" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://nucleocampinas.org/og-image.jpg" />
+
+    <!-- Dados estruturados (Google) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Organization", "NGO"],
+            "@id": "https://nucleocampinas.org/#organization",
+            "name": "Núcleo Campinas",
+            "alternateName": [
+              "NuCa",
+              "Núcleo das Empresas Juniores de Campinas",
+              "Núcleo Campinas de Empresas Juniores"
+            ],
+            "description": "Organização que representa, conecta e potencializa o Movimento Empresa Júnior (MEJ) na região de Campinas, reunindo 47 Empresas Juniores de 11 cidades e 11 instituições de ensino.",
+            "url": "https://nucleocampinas.org/",
+            "logo": "https://nucleocampinas.org/icon-512.png",
+            "image": "https://nucleocampinas.org/og-image.jpg",
+            "email": "henry.honda@nucleocampinas.org",
+            "slogan": "Líderes que transformam o Brasil",
+            "knowsAbout": [
+              "Empresa Júnior",
+              "Movimento Empresa Júnior",
+              "Empreendedorismo universitário",
+              "Consultoria universitária"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Campinas",
+              "addressRegion": "SP",
+              "addressCountry": "BR"
+            },
+            "areaServed": [
+              { "@type": "City", "name": "Campinas" },
+              { "@type": "AdministrativeArea", "name": "Região Metropolitana de Campinas" }
+            ],
+            "memberOf": [
+              { "@type": "Organization", "name": "Brasil Júnior", "url": "https://brasiljunior.org.br/" },
+              { "@type": "Organization", "name": "FEJESP", "url": "https://fejesp.org.br/" }
+            ],
+            "sameAs": [
+              "https://www.instagram.com/nucleocampinas/",
+              "https://www.linkedin.com/company/n%C3%BAcleo-das-empresas-juniores-de-campinas/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://nucleocampinas.org/#website",
+            "url": "https://nucleocampinas.org/",
+            "name": "Núcleo Campinas",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://nucleocampinas.org/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

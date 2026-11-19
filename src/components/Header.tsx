@@ -1,8 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Button } from './ui/Button';
+import { buttonClassName } from './ui/buttonStyles';
 import logoNuca from '../assets/icons/logo-nuca.svg';
+import { handleHomeLink, handleSectionLink } from '../lib/navigation';
+import { empresasJuniores } from '../data/empresasJuniores';
+
+// Links de navegação. "section" = âncora na home; "page" = página própria (SEO).
+const navItems: { label: string; href: string; section?: string; desktopFrom?: 'lg' }[] = [
+  { label: 'Sobre nós', href: '/#about', section: 'about' },
+  { label: 'Serviços', href: '/#services', section: 'services' },
+  // Oculto enquanto o diretório de EJs estiver vazio (noindex)
+  ...(empresasJuniores.length > 0 ? [{ label: 'Empresas Juniores', href: '/empresas-juniores', desktopFrom: 'lg' as const }] : []),
+  { label: 'Contrate uma EJ', href: '/contrate-uma-empresa-junior', desktopFrom: 'lg' },
+  { label: 'Parceiros', href: '/#parceiros', section: 'parceiros' },
+];
+
+const desktopLinkClass =
+  'text-[#FFF9F9] font-rubik text-base font-semibold hover:text-nuca-secondary focus:text-nuca-secondary outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-nuca-primary-dark rounded px-2 py-1 transition-all duration-200 cursor-pointer whitespace-nowrap no-underline';
+
+const mobileLinkClass =
+  'text-[#FFF9F9] font-rubik text-lg font-semibold text-left py-2 hover:text-nuca-secondary focus:text-nuca-secondary transition-colors duration-200 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary rounded px-2 no-underline';
 
 export const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,23 +34,12 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScrollEvent);
   }, []);
 
-  const handleScroll = (id: string) => {
-    setIsOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      // Compensação da altura do cabeçalho
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+  const closeMenu = () => setIsOpen(false);
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
+  const linkProps = (item: (typeof navItems)[number]) =>
+    item.section
+      ? { href: item.href, onClick: handleSectionLink(item.section, closeMenu) }
+      : { href: item.href, onClick: closeMenu };
 
   return (
     <>
@@ -44,58 +51,51 @@ export const Header: React.FC = () => {
         }`}
       >
         {/* Logo */}
-        <img
-          src={logoNuca}
-          alt="Núcleo Campinas Logo"
-          className="w-[150px] sm:w-[185px] h-[58px] sm:h-[72px] shrink-0 object-contain cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        />
+        <a href="/" onClick={handleHomeLink} aria-label="Núcleo Campinas - página inicial" className="shrink-0">
+          <img
+            src={logoNuca}
+            alt="Núcleo Campinas"
+            className="w-[150px] sm:w-[185px] h-[58px] sm:h-[72px] shrink-0 object-contain cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
+          />
+        </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-16">
-          <button 
-            onClick={() => handleScroll('about')} 
-            className="text-[#FFF9F9] font-rubik text-base font-semibold hover:text-nuca-secondary focus:text-nuca-secondary outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-nuca-primary-dark rounded px-2 py-1 transition-all duration-200 cursor-pointer bg-transparent border-none"
-          >
-            Sobre nós
-          </button>
-          <button 
-            onClick={() => handleScroll('services')} 
-            className="text-[#FFF9F9] font-rubik text-base font-semibold hover:text-nuca-secondary focus:text-nuca-secondary outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-nuca-primary-dark rounded px-2 py-1 transition-all duration-200 cursor-pointer bg-transparent border-none"
-          >
-            Serviços
-          </button>
-          <button 
-            onClick={() => handleScroll('parceiros')} 
-            className="text-[#FFF9F9] font-rubik text-base font-semibold hover:text-nuca-secondary focus:text-nuca-secondary outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-nuca-primary-dark rounded px-2 py-1 transition-all duration-200 cursor-pointer bg-transparent border-none"
-          >
-            Parceiros
-          </button>
+        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-12">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              {...linkProps(item)}
+              className={`${desktopLinkClass} ${item.desktopFrom === 'lg' ? 'hidden lg:inline-block' : ''}`}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         {/* CTA Button - Desktop */}
         <div className="hidden md:block">
-          <Button
-            variant="header"
-            onClick={() => handleScroll('contact')}
+          <a
+            href="/#contact"
+            onClick={handleSectionLink('contact', closeMenu)}
+            className={`${buttonClassName('header')} no-underline`}
           >
             <span className="text-white font-inter text-base font-semibold">
               Contate-nos
             </span>
-          </Button>
+          </a>
         </div>
 
         {/* Mobile Action Controls */}
         <div className="flex md:hidden items-center gap-4">
-          <Button
-            variant="header"
-            onClick={() => handleScroll('contact')}
-            className="h-[36px] px-3.5 rounded-lg text-xs"
+          <a
+            href="/#contact"
+            onClick={handleSectionLink('contact', closeMenu)}
+            className={`${buttonClassName('header', 'h-[36px] px-3.5 rounded-lg text-xs')} no-underline`}
           >
             <span className="text-white font-inter text-[13px] font-semibold">
               Contato
             </span>
-          </Button>
+          </a>
           
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -110,32 +110,20 @@ export const Header: React.FC = () => {
       {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <motion.nav
+            aria-label="Navegação principal (mobile)"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
             className="fixed top-[80px] left-0 w-full bg-nuca-primary-dark/95 backdrop-blur-lg border-b border-white/10 shadow-2xl z-40 md:hidden flex flex-col px-6 py-8 gap-6"
           >
-            <button
-              onClick={() => handleScroll('about')}
-              className="text-[#FFF9F9] font-rubik text-lg font-semibold text-left py-2 hover:text-nuca-secondary focus:text-nuca-secondary transition-colors duration-200 bg-transparent border-none cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary rounded px-2"
-            >
-              Sobre nós
-            </button>
-            <button
-              onClick={() => handleScroll('services')}
-              className="text-[#FFF9F9] font-rubik text-lg font-semibold text-left py-2 hover:text-nuca-secondary focus:text-nuca-secondary transition-colors duration-200 bg-transparent border-none cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary rounded px-2"
-            >
-              Serviços
-            </button>
-            <button
-              onClick={() => handleScroll('parceiros')}
-              className="text-[#FFF9F9] font-rubik text-lg font-semibold text-left py-2 hover:text-nuca-secondary focus:text-nuca-secondary transition-colors duration-200 bg-transparent border-none cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary rounded px-2"
-            >
-              Parceiros
-            </button>
-          </motion.div>
+            {navItems.map((item) => (
+              <a key={item.href} {...linkProps(item)} className={mobileLinkClass}>
+                {item.label}
+              </a>
+            ))}
+          </motion.nav>
         )}
       </AnimatePresence>
     </>

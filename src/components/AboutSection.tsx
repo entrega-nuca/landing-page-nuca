@@ -5,7 +5,7 @@ import { Card } from './ui/Card';
 import missaoIcon from '../assets/icons/missao-icon.svg';
 import visaoIcon from '../assets/icons/visao-icon.svg';
 import valoresIcon from '../assets/icons/valores-icon.svg';
-import spMap from '../assets/mapa/sp-map.svg';
+import spMap from '../assets/mapa/sp-map.webp';
 import faturamentoIcon from '../assets/icons/faturamento.svg';
 import ejsIcon from '../assets/icons/ejs.svg';
 import rendimentosIcon from '../assets/icons/rendimentos.svg';
@@ -42,7 +42,7 @@ const pinsData: Pin[] = [
     id: 'ejs',
     number: '47',
     title: 'EJS',
-    text: 'Temos 47 empresas juniores na região de campinass',
+    text: 'Temos 47 empresas juniores na região de Campinas',
     hotspot: { x: 54.5, y: 70.5 },
     card: { right: '20%', top: '8%' }
   },
@@ -69,8 +69,8 @@ export const AboutSection: React.FC = () => {
       <div className="relative w-full flex flex-col items-start px-6 sm:px-12 md:px-24 lg:px-32 max-w-[1400px] mx-auto">
         <div className="rounded-[40px_0_40px_0] border border-nuca-primary/10 bg-white/80 backdrop-blur-md max-w-[800px] mt-8 mb-16 p-8 md:p-12 shadow-sm relative z-20">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="font-rubik text-nuca-primary text-4xl sm:text-5xl font-bold mb-6 max-[450px]:text-center"
@@ -79,8 +79,8 @@ export const AboutSection: React.FC = () => {
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
             className="font-rubik text-nuca-text-dark-grey text-lg sm:text-xl font-normal leading-relaxed text-justify max-[450px]:text-center"
@@ -93,14 +93,14 @@ export const AboutSection: React.FC = () => {
             <span className="text-nuca-secondary font-semibold">
               Movimento Empresa Júnior (MEJ)
             </span>{' '}
-            na região. Atuamos como um canal central entre as Empresas Juniores, o mercado e as instituições de ensino.
+            na região de Campinas. Atuamos como um canal central entre as Empresas Juniores, o mercado e as instituições de ensino.
           </motion.p>
         </div>
 
         {/* Cards de Missão, Visão, Valores */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 30 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="w-full flex flex-wrap justify-center items-stretch gap-12 md:gap-16 lg:gap-24 py-8"
@@ -120,7 +120,7 @@ export const AboutSection: React.FC = () => {
           >
             <div className="flex flex-col justify-start items-center p-8 pt-10 text-center h-full">
               <div className="w-16 h-16 rounded-full bg-white/15 border border-white/10 flex items-center justify-center mb-6">
-                <img src={missaoIcon} className="h-9 w-9 invert brightness-0" alt="Missão Icon" />
+                <img src={missaoIcon} loading="lazy" decoding="async" className="h-9 w-9 invert brightness-0" alt="" />
               </div>
               <h3 className="text-white font-rubik text-2xl font-bold mb-4">Missão</h3>
               <p className="text-slate-100 text-[15px] font-medium leading-relaxed">
@@ -144,7 +144,7 @@ export const AboutSection: React.FC = () => {
           >
             <div className="flex flex-col justify-start items-center p-8 pt-10 text-center h-full">
               <div className="w-16 h-16 rounded-full bg-white/15 border border-white/10 flex items-center justify-center mb-6">
-                <img src={visaoIcon} className="h-9 w-9 invert brightness-0" alt="Visão Icon" />
+                <img src={visaoIcon} loading="lazy" decoding="async" className="h-9 w-9 invert brightness-0" alt="" />
               </div>
               <h3 className="text-white font-rubik text-2xl font-bold mb-4">Visão</h3>
               <p className="text-slate-100 text-[15px] font-medium leading-relaxed">
@@ -168,7 +168,7 @@ export const AboutSection: React.FC = () => {
           >
             <div className="flex flex-col justify-start items-center p-8 pt-10 text-center h-full w-full">
               <div className="w-16 h-16 rounded-full bg-white/15 border border-white/10 flex items-center justify-center mb-6">
-                <img src={valoresIcon} className="h-9 w-9 invert brightness-0" alt="Valores Icon" />
+                <img src={valoresIcon} loading="lazy" decoding="async" className="h-9 w-9 invert brightness-0" alt="" />
               </div>
               <h3 className="text-white font-rubik text-2xl font-bold mb-5">Valores</h3>
               <div className="flex flex-col items-center gap-2.5 w-full px-4">
@@ -196,8 +196,8 @@ export const AboutSection: React.FC = () => {
         
         {/* Mapa com Pins */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ scale: 0.95 }}
+          whileInView={{ scale: 1 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="w-[55%] max-[1366px]:scale-[0.88] max-[1200px]:scale-[0.8] max-[1024px]:scale-[0.72] max-[960px]:w-full max-[960px]:scale-100 flex flex-col items-center relative origin-center transition-all duration-300"
@@ -209,7 +209,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           <div className="relative w-full aspect-[735/442] max-w-[850px] shrink-0">
-            <img src={spMap} className="w-full h-full object-contain" alt="Mapa SP" />
+            <img src={spMap} width={1700} height={1022} loading="lazy" decoding="async" className="w-full h-full object-contain" alt="Mapa da região de Campinas (SP) com as Empresas Juniores, universidades e cidades federadas ao Núcleo Campinas" />
             
             <svg className="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 100 100" preserveAspectRatio="none">
               {pinsData.map((pin) => {
@@ -304,8 +304,8 @@ export const AboutSection: React.FC = () => {
 
         {/* Info Content Box */}
         <motion.div
-          initial={{ opacity: 0, y: 30, x: 20 }}
-          whileInView={{ opacity: 1, y: 0, x: 0 }}
+          initial={{ y: 30, x: 20 }}
+          whileInView={{ y: 0, x: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="w-[40%] max-[1200px]:w-[45%] max-[960px]:w-full flex justify-center items-center flex-col"
@@ -320,7 +320,7 @@ export const AboutSection: React.FC = () => {
               ].map((item, idx) => (
                 <div key={idx} className="flex items-center gap-4 text-white">
                   <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center shrink-0 border border-white/10 shadow-inner">
-                    <img src={item.icon} className="h-7 w-7" alt={item.label} />
+                    <img src={item.icon} loading="lazy" decoding="async" className="h-7 w-7" alt={item.label} />
                   </div>
                   <div className="flex-1 flex flex-col text-left">
                     <span className="text-white/80 font-rubik text-xs font-semibold uppercase tracking-wider leading-none">

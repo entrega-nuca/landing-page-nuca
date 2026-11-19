@@ -3,23 +3,10 @@ import { Mail, MapPin } from 'lucide-react';
 import instagramIcon from '../assets/footer-icons/instagram.webp';
 // import whatsappIcon from '../assets/footer-icons/whatsapp.webp';
 import linkedinIcon from '../assets/footer-icons/linkedin.webp';
+import { handleSectionLink } from '../lib/navigation';
+import { empresasJuniores } from '../data/empresasJuniores';
 
 export const Footer: React.FC = () => {
-  const handleScroll = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   return (
     <footer className="bg-nuca-dark-blue text-[#cbd5e1] py-16 px-6 sm:px-12 border-t border-white/5 relative z-10">
@@ -29,11 +16,11 @@ export const Footer: React.FC = () => {
           
           {/* Coluna 1: Sobre */}
           <div className="flex flex-col items-start text-left">
-            <h3 className="text-white text-lg font-bold mb-6 relative uppercase tracking-wider after:content-[''] after:absolute after:left-0 after:bottom-[-8px] after:bg-nuca-secondary after:w-8 after:h-[3px] after:rounded-full">
+            <h2 className="text-white text-lg font-bold mb-6 relative uppercase tracking-wider after:content-[''] after:absolute after:left-0 after:bottom-[-8px] after:bg-nuca-secondary after:w-8 after:h-[3px] after:rounded-full">
               Núcleo Campinas
-            </h3>
+            </h2>
             <p className="text-slate-400 mt-2 mb-4 text-sm leading-relaxed">
-              Representamos, conectamos e potencializamos o Movimento Empresa Júnior na Região de Campinas.
+              Representamos, conectamos e potencializamos as Empresas Juniores de Campinas e região.
             </p>
             <p className="text-slate-400 mb-4 text-sm leading-relaxed">
               <strong>Missão:</strong> Formar, por meio da vivência empresarial, líderes comprometidos e capazes de transformar o Brasil.
@@ -45,23 +32,29 @@ export const Footer: React.FC = () => {
 
           {/* Coluna 2: Navegação */}
           <div className="flex flex-col items-start text-left">
-            <h3 className="text-white text-lg font-bold mb-6 relative uppercase tracking-wider after:content-[''] after:absolute after:left-0 after:bottom-[-8px] after:bg-nuca-secondary after:w-8 after:h-[3px] after:rounded-full">
+            <h2 className="text-white text-lg font-bold mb-6 relative uppercase tracking-wider after:content-[''] after:absolute after:left-0 after:bottom-[-8px] after:bg-nuca-secondary after:w-8 after:h-[3px] after:rounded-full">
               Navegação
-            </h3>
+            </h2>
             <ul className="list-none p-0 mt-2 space-y-3.5 w-full">
               {[
-                { label: 'Sobre Nós', target: 'about' },
-                { label: 'Portfólio de Serviços', target: 'services' },
-                { label: 'Seja um Parceiro', target: 'parceiros' },
-                { label: 'Contato', target: 'contact' }
-              ].map((item, idx) => (
-                <li key={idx} className="w-full">
-                  <button
-                    onClick={() => handleScroll(item.target)}
-                    className="text-slate-400 hover:text-nuca-secondary focus:text-nuca-secondary hover:translate-x-1.5 transition-all duration-300 bg-transparent border-none cursor-pointer text-left text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary rounded px-1.5 py-0.5"
+                { label: 'Sobre Nós', href: '/#about', section: 'about' },
+                { label: 'Portfólio de Serviços', href: '/#services', section: 'services' },
+                // Oculto enquanto o diretório de EJs estiver vazio (noindex)
+                ...(empresasJuniores.length > 0 ? [{ label: 'Empresas Juniores de Campinas', href: '/empresas-juniores' }] : []),
+                { label: 'O que é uma Empresa Júnior', href: '/o-que-e-empresa-junior' },
+                { label: 'Contrate uma Empresa Júnior', href: '/contrate-uma-empresa-junior' },
+                { label: 'Seja um Parceiro', href: '/#parceiros', section: 'parceiros' },
+                { label: 'Perguntas Frequentes', href: '/#faq', section: 'faq' },
+                { label: 'Contato', href: '/#contact', section: 'contact' }
+              ].map((item) => (
+                <li key={item.href} className="w-full">
+                  <a
+                    href={item.href}
+                    onClick={item.section ? handleSectionLink(item.section) : undefined}
+                    className="inline-block text-slate-400 hover:text-nuca-secondary focus:text-nuca-secondary hover:translate-x-1.5 transition-all duration-300 text-left text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary rounded px-1.5 py-0.5 no-underline"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -69,9 +62,9 @@ export const Footer: React.FC = () => {
 
           {/* Coluna 3: Fale Conosco */}
           <div className="flex flex-col items-start text-left">
-            <h3 className="text-white text-lg font-bold mb-6 relative uppercase tracking-wider after:content-[''] after:absolute after:left-0 after:bottom-[-8px] after:bg-nuca-secondary after:w-8 after:h-[3px] after:rounded-full">
+            <h2 className="text-white text-lg font-bold mb-6 relative uppercase tracking-wider after:content-[''] after:absolute after:left-0 after:bottom-[-8px] after:bg-nuca-secondary after:w-8 after:h-[3px] after:rounded-full">
               Fale Conosco
-            </h3>
+            </h2>
             <p className="text-slate-400 mt-2 mb-6 text-sm leading-relaxed">
               Quer impulsionar sua empresa ou apoiar o MEJ?
             </p>
@@ -99,12 +92,12 @@ export const Footer: React.FC = () => {
 
           {/* Coluna 4: Acompanhe */}
           <div className="flex flex-col items-start text-left">
-            <h3 className="text-white text-lg font-bold mb-6 relative uppercase tracking-wider after:content-[''] after:absolute after:left-0 after:bottom-[-8px] after:bg-nuca-secondary after:w-8 after:h-[3px] after:rounded-full">
+            <h2 className="text-white text-lg font-bold mb-6 relative uppercase tracking-wider after:content-[''] after:absolute after:left-0 after:bottom-[-8px] after:bg-nuca-secondary after:w-8 after:h-[3px] after:rounded-full">
               Acompanhe
-            </h3>
+            </h2>
             <div className="flex gap-4 mt-2">
               {[
-                { name: 'Instagram', icon: instagramIcon, url: 'https://instagram.com/nucleocampinas' },
+                { name: 'Instagram', icon: instagramIcon, url: 'https://www.instagram.com/nucleocampinas/' },
                 // { name: 'WhatsApp', icon: whatsappIcon, url: '#' },
                 { name: 'LinkedIn', icon: linkedinIcon, url: 'https://www.linkedin.com/company/n%C3%BAcleo-das-empresas-juniores-de-campinas/' }
               ].map((social, idx) => (
@@ -116,17 +109,17 @@ export const Footer: React.FC = () => {
                   aria-label={social.name}
                   className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 transition-all duration-300 hover:bg-nuca-secondary hover:scale-105 outline-none focus-visible:ring-2 focus-visible:ring-nuca-secondary"
                 >
-                  <img src={social.icon} className="w-[60%] h-[60%] object-contain" alt={social.name} />
+                  <img src={social.icon} loading="lazy" decoding="async" className="w-[60%] h-[60%] object-contain" alt={social.name} />
                 </a>
               ))}
             </div>
 
             <div className="mt-8">
-              <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-3">Afiliação</h4>
+              <h3 className="text-white text-xs font-bold uppercase tracking-widest mb-3">Afiliação</h3>
               <div className="flex gap-3 text-slate-400 font-bold text-xs">
-                <span className="hover:text-white transition-colors duration-200 cursor-pointer">BRASIL JÚNIOR</span>
+                <a href="https://brasiljunior.org.br/" target="_blank" rel="noopener" className="hover:text-white transition-colors duration-200">BRASIL JÚNIOR</a>
                 <span className="text-white/20">|</span>
-                <span className="hover:text-white transition-colors duration-200 cursor-pointer">FEJESP</span>
+                <a href="https://fejesp.org.br/" target="_blank" rel="noopener" className="hover:text-white transition-colors duration-200">FEJESP</a>
               </div>
             </div>
           </div>
@@ -136,7 +129,7 @@ export const Footer: React.FC = () => {
         <div className="border-t border-white/5 pt-8 text-center text-slate-500 text-xs flex flex-col sm:flex-row justify-between items-center gap-4">
           <p>&copy; {new Date().getFullYear()} Núcleo Campinas. Todos os direitos reservados.</p>
           <p className="text-slate-600 font-medium">Desenvolvido por &nbsp; 
-            <a href="https://infinitech.dev.br/" className='underline'>Infinitech</a>
+            <a href="https://infinitech.dev.br/" target="_blank" rel="noopener" className='underline'>Infinitech</a>
           </p>
         </div>
       </div>
