@@ -1,30 +1,30 @@
 {
-  "name": "landing-page-nuca",
+  "name": "nucleo-campinas-monorepo",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "lint": "oxlint",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@tailwindcss/vite": "^4.3.3",
-    "framer-motion": "^12.42.2",
-    "lucide-react": "^1.25.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "tailwindcss": "^4.3.3"
-  },
-  "devDependencies": {
-    "@types/node": "^24.13.2",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.3",
-    "oxlint": "^1.71.0",
-    "typescript": "~6.0.2",
-    "vite": "^8.1.1"
+    "dev:web": "npm run dev --workspace=@nuca/web",
+    "dev:admin": "npm run dev --workspace=@nuca/admin",
+    "dev:admin:api": "npm run dev:api --workspace=@nuca/admin",
+    "dev:admin:api:memory": "npm run dev:api:memory --workspace=@nuca/admin",
+    "build:shared": "npm run build --workspace=@nuca/shared",
+    "build:web": "npm run build:shared && npm run build --workspace=@nuca/web",
+    "build:admin": "npm run build:shared && npm run build --workspace=@nuca/admin",
+    "build": "npm run build:web",
+    "typecheck:admin": "npm run typecheck --workspace=@nuca/admin",
+    "test:admin": "npm run test --workspace=@nuca/admin",
+    "test:web": "npm run test --workspace=@nuca/web",
+    "test": "npm run test:admin && npm run test:web",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "npm run db:generate --workspace=@nuca/admin",
+    "db:push": "npm run db:push --workspace=@nuca/admin",
+    "db:seed": "npm run db:seed --workspace=@nuca/admin",
+    "lint": "oxlint apps/web/src apps/web/server apps/web/api apps/admin/src apps/admin/server apps/admin/api packages/shared/src"
   }
 }

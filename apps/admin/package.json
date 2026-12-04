@@ -1,0 +1,48 @@
+{
+  "name": "@nuca/admin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "tsx watch server/devServer.ts",
+    "dev:api:memory": "tsx server/devServer.ts --memory",
+    "build": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.app.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.app.json --noEmit",
+    "test": "tsx --test \"server/tests/**/*.test.ts\"",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx server/scripts/seed.ts"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "@nuca/shared": "*",
+    "@tailwindcss/vite": "^4.3.3",
+    "@upstash/ratelimit": "^2.0.5",
+    "@upstash/redis": "^1.34.0",
+    "@vercel/blob": "^1.1.0",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.44.0",
+    "lucide-react": "^1.25.0",
+    "pg": "^8.14.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "sharp": "^0.34.1",
+    "tailwindcss": "^4.3.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^24.13.2",
+    "@types/pg": "^8.11.11",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "drizzle-kit": "^0.31.0",
+    "tsx": "^4.19.3",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1"
+  }
+}

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nuca-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nuca_dev
+      POSTGRES_PASSWORD: nuca_dev_local_pass
+      POSTGRES_DB: nucleo_campinas
+    ports:
+      - "5433:5432"
+    volumes:
+      - nuca_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nuca_dev -d nucleo_campinas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  nuca_pgdata:

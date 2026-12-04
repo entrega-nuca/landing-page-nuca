@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nuca-primary: #1F63A0;
+  --color-nuca-primary-dark: #023C65;
+  --color-nuca-secondary: #00B081;
+  --color-nuca-blue-medium: #1D6FA9;
+  --color-nuca-blue-light: #36AFCE;
+  --color-nuca-teal: #00908F;
+  --color-nuca-dark-blue: #001220;
+
+  --font-rubik: 'Rubik', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: #f8fafc;
+  color: #0f172a;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-rubik);
+}
+
+/* Scroll containment obrigatório para modais nativos <dialog> */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(0, 18, 32, 0.55);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}

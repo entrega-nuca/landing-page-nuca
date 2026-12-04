@@ -1,0 +1,231 @@
+{
+  "institutional": {
+    "mission": "Formar, por meio da vivência empresarial, líderes comprometidos e capazes de transformar o Brasil em um país empreendedor.",
+    "vision": "Consolidar-se como a conexão essencial entre o ambiente universitário e o mercado de trabalho, desenvolvendo as habilidades que o futuro exige.",
+    "values": [
+      "Postura Empreendedora",
+      "Compromisso com Resultado",
+      "Educação",
+      "Juventude"
+    ],
+    "contactEmail": "henry.honda@nucleocampinas.org",
+    "citiesCount": 11,
+    "ejsCount": 47,
+    "institutionsCount": 11,
+    "juniorEntrepreneursLabel": "1k+",
+    "federatedEjsLabel": "+45",
+    "revenueValue": "+2,2",
+    "revenueUnit": "milhões de R$",
+    "revenueShortLabel": "R$ +2,2M",
+    "impactYearsLabel": "+15",
+    "impactProjectsLabel": "+20",
+    "updatedAt": "2026-11-18T00:00:00.000Z"
+  },
+  "universities": [
+    {
+      "id": "fallback-uni-unicamp",
+      "slug": "unicamp",
+      "shortName": "UNICAMP",
+      "fullName": "Universidade Estadual de Campinas",
+      "logoUrl": "/media/universities/unicamp.webp",
+      "logoAlt": "Universidade Estadual de Campinas (UNICAMP)",
+      "displayOrder": 1
+    },
+    {
+      "id": "fallback-uni-ufscar",
+      "slug": "ufscar",
+      "shortName": "UFSCar",
+      "fullName": "Universidade Federal de São Carlos",
+      "logoUrl": "/media/universities/ufscar.webp",
+      "logoAlt": "Universidade Federal de São Carlos (UFSCar)",
+      "displayOrder": 2
+    },
+    {
+      "id": "fallback-uni-usp",
+      "slug": "usp",
+      "shortName": "USP",
+      "fullName": "Universidade de São Paulo",
+      "logoUrl": "/media/universities/usp.webp",
+      "logoAlt": "Universidade de São Paulo (USP)",
+      "displayOrder": 3
+    },
+    {
+      "id": "fallback-uni-unesp",
+      "slug": "unesp",
+      "shortName": "UNESP",
+      "fullName": "Universidade Estadual Paulista",
+      "logoUrl": "/media/universities/unesp.webp",
+      "logoAlt": "Universidade Estadual Paulista (UNESP)",
+      "displayOrder": 4
+    },
+    {
+      "id": "fallback-uni-mackenzie",
+      "slug": "mackenzie",
+      "shortName": "Mackenzie",
+      "fullName": "Universidade Presbiteriana Mackenzie",
+      "logoUrl": "/media/universities/mackenzie.webp",
+      "logoAlt": "Universidade Presbiteriana Mackenzie (Mackenzie)",
+      "displayOrder": 5
+    },
+    {
+      "id": "fallback-uni-facamp",
+      "slug": "facamp",
+      "shortName": "FACAMP",
+      "fullName": "Faculdades de Campinas",
+      "logoUrl": "/media/universities/facamp.webp",
+      "logoAlt": "Faculdades de Campinas (FACAMP)",
+      "displayOrder": 6
+    },
+    {
+      "id": "fallback-uni-ifsp",
+      "slug": "ifsp",
+      "shortName": "IFSP",
+      "fullName": "Instituto Federal de São Paulo",
+      "logoUrl": "/media/universities/ifsp.webp",
+      "logoAlt": "Instituto Federal de São Paulo (IFSP)",
+      "displayOrder": 7
+    },
+    {
+      "id": "fallback-uni-mandic",
+      "slug": "mandic",
+      "shortName": "SLMandic",
+      "fullName": "Faculdade São Leopoldo Mandic",
+      "logoUrl": "/media/universities/mandic.webp",
+      "logoAlt": "Faculdade São Leopoldo Mandic (SLMandic)",
+      "displayOrder": 8
+    },
+    {
+      "id": "fallback-uni-fmj",
+      "slug": "fmj",
+      "shortName": "FMJ",
+      "fullName": "Faculdade de Medicina de Jundiaí",
+      "logoUrl": "/media/universities/fmj.webp",
+      "logoAlt": "Faculdade de Medicina de Jundiaí (FMJ)",
+      "displayOrder": 9
+    },
+    {
+      "id": "fallback-uni-fkb",
+      "slug": "fkb",
+      "shortName": "FKB",
+      "fullName": "Fundação Karnig Bazarian",
+      "logoUrl": "/media/universities/fkb.webp",
+      "logoAlt": "Fundação Karnig Bazarian (FKB)",
+      "displayOrder": 10
+    },
+    {
+      "id": "fallback-uni-fesb",
+      "slug": "fesb",
+      "shortName": "FESB",
+      "fullName": "Fundação de Ensino Superior de Bragança Paulista",
+      "logoUrl": "/media/universities/fesb.webp",
+      "logoAlt": "Fundação de Ensino Superior de Bragança Paulista (FESB)",
+      "displayOrder": 11
+    }
+  ],
+  "partners": [
+    {
+      "id": "fallback-partner-siemens",
+      "name": "Siemens Energy",
+      "logoUrl": "/media/partners/siemens.svg",
+      "logoAlt": "Siemens Energy",
+      "websiteUrl": null,
+      "displayOrder": 1
+    },
+    {
+      "id": "fallback-partner-renner",
+      "name": "Renner",
+      "logoUrl": "/media/partners/renner.svg",
+      "logoAlt": "Renner",
+      "websiteUrl": null,
+      "displayOrder": 2
+    },
+    {
+      "id": "fallback-partner-bosch",
+      "name": "Bosch",
+      "logoUrl": "/media/partners/bosch.svg",
+      "logoAlt": "Bosch",
+      "websiteUrl": null,
+      "displayOrder": 3
+    },
+    {
+      "id": "fallback-partner-raizen",
+      "name": "Raízen",
+      "logoUrl": "/media/partners/raizen.svg",
+      "logoAlt": "Raízen",
+      "websiteUrl": null,
+      "displayOrder": 4
+    },
+    {
+      "id": "fallback-partner-ambev",
+      "name": "Ambev",
+      "logoUrl": "/media/partners/ambev.svg",
+      "logoAlt": "Ambev",
+      "websiteUrl": null,
+      "displayOrder": 5
+    },
+    {
+      "id": "fallback-partner-stone",
+      "name": "Stone",
+      "logoUrl": "/media/partners/stone.svg",
+      "logoAlt": "Stone",
+      "websiteUrl": null,
+      "displayOrder": 6
+    },
+    {
+      "id": "fallback-partner-bradesco",
+      "name": "Bradesco",
+      "logoUrl": "/media/partners/bradesco.svg",
+      "logoAlt": "Bradesco",
+      "websiteUrl": null,
+      "displayOrder": 7
+    },
+    {
+      "id": "fallback-partner-globo",
+      "name": "TV Globo",
+      "logoUrl": "/media/partners/globo.svg",
+      "logoAlt": "TV Globo",
+      "websiteUrl": null,
+      "displayOrder": 8
+    }
+  ],
+  "faq": [
+    {
+      "id": "fallback-faq-1",
+      "question": "O que é o Núcleo Campinas?",
+      "answer": "O Núcleo Campinas (NuCa) é a organização que representa, conecta e potencializa o Movimento Empresa Júnior na região de Campinas. Reunimos 47 Empresas Juniores de 11 cidades e 11 instituições de ensino superior, dando suporte às EJs e servindo de ponte entre elas, o mercado e as universidades.",
+      "displayOrder": 1
+    },
+    {
+      "id": "fallback-faq-2",
+      "question": "O que é uma empresa júnior?",
+      "answer": "Uma empresa júnior é uma associação civil sem fins lucrativos, formada e gerida exclusivamente por estudantes de graduação, que realiza projetos e serviços para empresas e pessoas com a orientação de professores. A atividade é reconhecida pela Lei nº 13.267/2016.",
+      "displayOrder": 2
+    },
+    {
+      "id": "fallback-faq-3",
+      "question": "Quais empresas juniores existem em Campinas e região?",
+      "answer": "A região de Campinas conta com 47 Empresas Juniores ligadas ao Núcleo Campinas, em 11 cidades, vindas de instituições como Unicamp, USP, UNESP, UFSCar, FACAMP, Mackenzie, IFSP e outras. Elas atuam em áreas como gestão, finanças, desenvolvimento de software, engenharia, arquitetura, química, saúde, meio ambiente e educação.",
+      "displayOrder": 3
+    },
+    {
+      "id": "fallback-faq-4",
+      "question": "Como contratar uma empresa júnior em Campinas?",
+      "answer": "Basta entrar em contato com o Núcleo Campinas pelo formulário do site contando a sua necessidade. Nós indicamos a Empresa Júnior mais adequada para o seu projeto, e ela faz o diagnóstico e a proposta diretamente com você.",
+      "displayOrder": 4
+    },
+    {
+      "id": "fallback-faq-5",
+      "question": "Quanto custa um projeto com uma empresa júnior?",
+      "answer": "O valor depende do escopo de cada projeto, mas, por serem organizações sem fins lucrativos formadas por estudantes, as Empresas Juniores costumam oferecer preços mais acessíveis que consultorias tradicionais, sem abrir mão da qualidade e da orientação de professores.",
+      "displayOrder": 5
+    },
+    {
+      "id": "fallback-faq-6",
+      "question": "Minha empresa júnior pode fazer parte do Núcleo Campinas?",
+      "answer": "Sim. Se a sua Empresa Júnior é da região de Campinas, entre em contato pelo formulário do site e a nossa equipe explica como funciona o processo para fazer parte da rede do Núcleo Campinas.",
+      "displayOrder": 6
+    }
+  ],
+  "generatedAt": "2026-11-18T00:00:00.000Z",
+  "lastContentUpdate": "2026-11-18T00:00:00.000Z"
+}
