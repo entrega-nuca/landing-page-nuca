@@ -1,8 +1,17 @@
 import { del, put } from '@vercel/blob';
+import { AppError } from '../http/errors.js';
 import { getServerEnv } from './env.js';
 
 function getBlobToken(): string {
-  return getServerEnv().BLOB_READ_WRITE_TOKEN;
+  const token = getServerEnv().BLOB_READ_WRITE_TOKEN;
+  if (!token) {
+    throw new AppError(
+      503,
+      'BLOB_NOT_CONFIGURED',
+      'Armazenamento de mídia (Vercel Blob) não está configurado neste ambiente.',
+    );
+  }
+  return token;
 }
 
 export async function putPublicWebpBlob(

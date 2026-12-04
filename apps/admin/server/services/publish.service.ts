@@ -66,6 +66,14 @@ export class PublishService {
   }
 
   async trigger(actor: ActorContext): Promise<{ record: PublishHistoryRow; changesCount: number }> {
+    if (!this.deployHookUrl) {
+      throw new AppError(
+        503,
+        'DEPLOY_HOOK_NOT_CONFIGURED',
+        'Publicação automática ainda não está configurada neste ambiente.',
+      );
+    }
+
     const currentNow = this.now();
     const latestTriggered = await this.publishRepo.findLatestTriggered();
     const cooldownRemainingSeconds = this.computeCooldownRemaining(latestTriggered, currentNow);

@@ -145,8 +145,8 @@ let cachedDefaultHandler: ((request: Request) => Promise<Response>) | null = nul
 export function getDefaultContactHandler(): (request: Request) => Promise<Response> {
   if (cachedDefaultHandler) return cachedDefaultHandler;
 
-  const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
-  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
   const databaseUrl = process.env.DATABASE_URL;
   const resendApiKey = process.env.RESEND_API_KEY;
   const fromEmail = process.env.RESEND_FROM_EMAIL || 'Site NuCa <contato@nucleocampinas.org>';

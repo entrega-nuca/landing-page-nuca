@@ -311,7 +311,7 @@ export function getDefaultAdminHandler(): (request: Request) => Promise<Response
     faqRepo: new DrizzleFaqRepository(getDb),
     publishRepo: new DrizzlePublishRepository(getDb),
     allowedOrigin: env.ADMIN_ORIGIN,
-    deployHookUrl: env.VERCEL_DEPLOY_HOOK_URL,
+    deployHookUrl: env.VERCEL_DEPLOY_HOOK_URL ?? '',
   });
 
   return cachedDefaultHandler;
