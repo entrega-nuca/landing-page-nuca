@@ -128,7 +128,7 @@ export const Footer: React.FC = () => {
         {/* Bottom copyright */}
         <div className="border-t border-white/5 pt-8 text-center text-slate-500 text-xs flex flex-col sm:flex-row justify-between items-center gap-4">
           <p>&copy; {new Date().getFullYear()} Núcleo Campinas. Todos os direitos reservados.</p>
-          <p className="text-slate-600 font-medium">Desenvolvido por &nbsp; 
+          <p className="text-slate-600 font-medium">Desenvolvido por&nbsp; 
             <a href="https://infinitech.dev.br/" target="_blank" rel="noopener" className='underline'>Infinitech</a>
           </p>
         </div>
