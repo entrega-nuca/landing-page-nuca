@@ -23,7 +23,7 @@ export const Toggle: React.FC<ToggleProps> = ({ activeTab, onChange }) => {
           activeTab === 'mej' ? 'text-nuca-secondary font-bold' : 'text-gray-500 hover:text-gray-700'
         }`}
       >
-        Para M.E.J.
+        Para MEJ
       </button>
 
       {/* Botão Parceiros */}

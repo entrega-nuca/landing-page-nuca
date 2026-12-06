@@ -66,7 +66,7 @@ export const PartnersSection: React.FC = () => {
               <div className="flex gap-4 mt-8 justify-center max-[768px]:flex-col max-[768px]:w-full max-[768px]:px-4">
                 <Button 
                   variant="primary" 
-                  className="w-[223px] max-[768px]:w-full rounded-xl shadow-lg hover:shadow-nuca-secondary/30 h-12 text-base font-semibold"
+                  className="min-w-[223px] whitespace-nowrap max-[768px]:w-full rounded-xl shadow-lg hover:shadow-nuca-secondary/30 h-12 text-base font-semibold"
                   onClick={() => {
                     const el = document.getElementById('contact');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -269,7 +269,7 @@ export const PartnersSection: React.FC = () => {
               <div className="flex gap-4 mt-8 justify-center max-[768px]:flex-col max-[768px]:w-full max-[768px]:px-4">
                 <Button 
                   variant="secondary" 
-                  className="w-[223px] max-[768px]:w-full rounded-xl shadow-lg hover:shadow-nuca-primary/30 h-12 text-base font-semibold"
+                  className="min-w-[223px] whitespace-nowrap max-[768px]:w-full rounded-xl shadow-lg hover:shadow-nuca-primary/30 h-12 text-base font-semibold"
                   onClick={() => {
                     const el = document.getElementById('contact');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -359,7 +359,7 @@ export const PartnersSection: React.FC = () => {
                   NOSSOS PARCEIROS
                 </h2>
                 
-                <div className="grid grid-cols-4 gap-6 w-full max-w-[1100px] px-4 max-[1024px]:grid-cols-2 max-[480px]:grid-cols-1">
+                <div className="grid grid-cols-4 gap-6 w-full max-w-[1100px] px-4 justify-items-center max-[1024px]:grid-cols-2 max-[480px]:grid-cols-1">
                   {partners.map((partner) => {
                     const websiteUrl = partner.websiteUrl?.trim() || null;
                     const logoImg = partner.logoUrl ? (
