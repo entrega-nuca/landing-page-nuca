@@ -361,6 +361,7 @@ export const PartnersSection: React.FC = () => {
                 
                 <div className="grid grid-cols-4 gap-6 w-full max-w-[1100px] px-4 max-[1024px]:grid-cols-2 max-[480px]:grid-cols-1">
                   {partners.map((partner) => {
+                    const websiteUrl = partner.websiteUrl?.trim() || null;
                     const logoImg = partner.logoUrl ? (
                       <img
                         src={partner.logoUrl}
@@ -377,15 +378,17 @@ export const PartnersSection: React.FC = () => {
                       <Card
                         variant="grid"
                         key={partner.id}
-                        className="group select-none border-slate-100 bg-white shadow-sm flex items-center justify-center h-16 p-2 rounded-xl transition-all duration-300 hover:border-slate-200 hover:shadow-md hover:scale-[1.02]"
+                        className={`group select-none border-slate-100 bg-white shadow-sm flex items-center justify-center h-16 rounded-xl transition-all duration-300 hover:border-slate-200 hover:shadow-md hover:scale-[1.02] ${
+                          websiteUrl ? 'cursor-pointer p-0' : 'cursor-default p-2'
+                        }`}
                       >
-                        {partner.websiteUrl ? (
+                        {websiteUrl ? (
                           <a
-                            href={partner.websiteUrl}
+                            href={websiteUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={partner.name}
-                            className="flex h-full w-full items-center justify-center"
+                            className="flex h-full w-full items-center justify-center p-2 cursor-pointer"
                           >
                             {logoImg}
                           </a>

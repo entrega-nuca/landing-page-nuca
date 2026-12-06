@@ -94,7 +94,7 @@ export const UniversitiesSection: React.FC = () => {
                   y: -5,
                   boxShadow: '0 12px 24px -10px rgba(0, 0, 0, 0.08), 0 8px 16px -8px rgba(0, 0, 0, 0.08)'
                 }}
-                className="bg-white border border-gray-200/80 rounded-[20px_0_20px_0] w-[145px] sm:w-[170px] h-[100px] flex items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 select-none group relative overflow-hidden hover:border-nuca-secondary/40 shadow-sm"
+                className="bg-white border border-gray-200/80 rounded-[20px_0_20px_0] w-[145px] sm:w-[170px] h-[100px] flex items-center justify-center p-4 text-center cursor-default transition-all duration-300 select-none group relative overflow-hidden hover:border-nuca-secondary/40 shadow-sm"
                 title={uni.fullName}
               >
                 {!hasError ? (

@@ -20,7 +20,7 @@ export const Card: React.FC<CardProps> = ({
     // Seção 4 (MEJ): Cards de Impacto Real (dimensões ampliadas e flexíveis para evitar quebras de texto)
     impact: 'flex flex-col items-start p-4 rounded-[16px_0_16px_0] w-[185px] min-h-[125px] h-auto bg-nuca-primary/5 border border-nuca-primary/10 max-[480px]:w-full transition-all duration-300 hover:bg-nuca-primary/10 shadow-sm',
     // Seção 4 (Parceiros): Grid de Logos (cantos assimétricos e hover aprimorado)
-    grid: 'bg-white text-nuca-primary font-bold w-[200px] h-[64px] rounded-[12px_0_12px_0] border border-gray-100 flex items-center justify-center text-center shadow-[0_4px_15px_-3px_rgba(0,0,0,0.04)] transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:border-nuca-primary/30 hover:shadow-[0_10px_20px_-5px_rgba(0,0,0,0.08)] max-[480px]:w-full',
+    grid: 'bg-white text-nuca-primary font-bold w-[200px] h-[64px] rounded-[12px_0_12px_0] border border-gray-100 flex items-center justify-center text-center shadow-[0_4px_15px_-3px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-nuca-primary/30 hover:shadow-[0_10px_20px_-5px_rgba(0,0,0,0.08)] max-[480px]:w-full',
   };
 
   return (
