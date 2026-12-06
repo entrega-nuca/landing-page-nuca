@@ -429,7 +429,7 @@ export const PartnersSection: React.FC = () => {
 
                   {/* Coluna da Imagem (Sempre esticada para ter a altura exata da coluna de textos, contendo a imagem em escala proporcional) */}
                   <div className="w-[50px] sm:w-[70px] md:w-[90px] shrink-0 flex justify-center items-center py-2 max-[768px]:rotate-90 max-[768px]:w-[40px] max-[768px]:py-4">
-                    <img src={jornadaIcon} loading="lazy" decoding="async" className="h-full max-h-[300px] md:max-h-[360px] w-auto object-contain md:scale-105" alt="" />
+                    <img src={jornadaIcon} loading="lazy" decoding="async" className="h-full max-h-[300px] md:max-h-[360px] w-auto object-contain md:scale-105 hidden md:block" alt="" />
                   </div>
                 </div>
               </div>
