@@ -1,5 +1,5 @@
-import { PageLayout, PageHero, TextLink } from '../components/PageLayout';
-import { empresasJuniores } from '../data/empresasJuniores';
+import { PageLayout, PageHero } from '../components/PageLayout';
+import { buttonClassName } from '../components/ui/buttonStyles';
 
 export function NotFoundPage() {
   return (
@@ -9,17 +9,17 @@ export function NotFoundPage() {
         eyebrow="Erro 404"
         title="Página não encontrada"
         intro={<p>O endereço que você acessou não existe ou foi movido.</p>}
-      />
-      <section className="w-full py-16 px-6 sm:px-12 md:px-24 bg-white">
-        <ul className="max-w-[1100px] mx-auto flex flex-col gap-3 text-lg list-none p-0">
-          <li><TextLink href="/">Voltar para a página inicial</TextLink></li>
-          {/* Oculto enquanto o diretório de EJs estiver vazio (noindex) */}
-          {empresasJuniores.length > 0 && (
-            <li><TextLink href="/empresas-juniores">Empresas Juniores de Campinas e região</TextLink></li>
-          )}
-          <li><TextLink href="/contrate-uma-empresa-junior">Contrate uma Empresa Júnior</TextLink></li>
-        </ul>
-      </section>
+        className="flex-1"
+      >
+        <a
+          href="/"
+          className={`${buttonClassName('header', 'mt-8 shadow-md hover:bg-nuca-secondary/90 hover:shadow-lg hover:shadow-nuca-secondary/35 hover:-translate-y-0.5 active:translate-y-0 active:shadow-sm focus-visible:ring-offset-nuca-primary-dark')} no-underline`}
+        >
+          <span className="text-white font-inter text-base max-[428px]:text-[13px] font-semibold">
+            Voltar para a página inicial
+          </span>
+        </a>
+      </PageHero>
     </PageLayout>
   );
 }
