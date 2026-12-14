@@ -21,6 +21,27 @@ import { institutional, partners } from '../data/siteContent';
 const defaultImgClasses =
   'h-7 sm:h-8 max-w-[85%] object-contain transition-all duration-300 filter grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100';
 
+const impactStats = [
+  {
+    icon: predioIcon,
+    alt: 'EJs',
+    label: 'EJs federadas',
+    value: institutional.federatedEjsLabel,
+  },
+  {
+    icon: dinheiroIcon,
+    alt: 'Faturamento',
+    label: 'Faturamento',
+    value: institutional.revenueShortLabel,
+  },
+  {
+    icon: calendarioIcon,
+    alt: 'Anos',
+    label: 'Anos de Impacto',
+    value: institutional.impactYearsLabel,
+  },
+];
+
 export const PartnersSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'mej' | 'partners'>('mej');
 
@@ -153,9 +174,9 @@ export const PartnersSection: React.FC = () => {
               <div className="w-full pt-32">
                 <div className="flex flex-col gap-16">
                   {/* Linha 1: Impacto Real */}
-                  <div className="w-full bg-white/70 backdrop-blur-sm rounded-[32px] border border-slate-100 py-10 px-6 sm:px-12 flex justify-center items-center shadow-sm">
-                    <div className="w-full flex justify-between items-center max-[1024px]:flex-col max-[1024px]:gap-8 max-[1024px]:text-center">
-                      <div className="max-w-[375px] text-left max-[1024px]:text-center max-[1024px]:max-w-full">
+                  <div className="w-full bg-white/70 backdrop-blur-sm rounded-[32px] border border-slate-100 py-10 px-5 sm:px-6 lg:px-10 xl:px-12 flex justify-center items-center shadow-sm">
+                    <div className="w-full flex flex-col xl:flex-row xl:justify-between items-center gap-8">
+                      <div className="max-w-[375px] text-center xl:text-left max-xl:max-w-full">
                         <h3 className="text-nuca-primary-dark font-rubik text-2xl sm:text-3xl font-bold mb-2">
                           Impacto Real
                         </h3>
@@ -164,36 +185,22 @@ export const PartnersSection: React.FC = () => {
                         </p>
                       </div>
 
-                      <div className="flex gap-6 sm:gap-10 max-[550px]:flex-col max-[550px]:w-full">
-                        <Card variant="impact" className="w-[200px] h-[140px] rounded-2xl border-slate-100 flex flex-col justify-center items-start p-6">
-                          <img src={predioIcon} loading="lazy" decoding="async" className="h-6 w-6 mb-2" alt="EJs" />
-                          <p className="text-slate-500 font-rubik text-xs font-semibold uppercase tracking-wider">
-                            EJs federadas
-                          </p>
-                          <span className="text-nuca-primary-dark text-3xl font-bold leading-none mt-1">
-                            {institutional.federatedEjsLabel}
-                          </span>
-                        </Card>
-
-                        <Card variant="impact" className="w-[200px] h-[140px] rounded-2xl border-slate-100 flex flex-col justify-center items-start p-6">
-                          <img src={dinheiroIcon} loading="lazy" decoding="async" className="h-6 w-6 mb-2" alt="Faturamento" />
-                          <p className="text-slate-500 font-rubik text-xs font-semibold uppercase tracking-wider">
-                            Faturamento
-                          </p>
-                          <span className="text-nuca-primary-dark text-3xl font-bold leading-none mt-1">
-                            {institutional.revenueShortLabel}
-                          </span>
-                        </Card>
-
-                        <Card variant="impact" className="w-[200px] h-[140px] rounded-2xl border-slate-100 flex flex-col justify-center items-start p-6">
-                          <img src={calendarioIcon} loading="lazy" decoding="async" className="h-6 w-6 mb-2" alt="Anos" />
-                          <p className="text-slate-500 font-rubik text-xs font-semibold uppercase tracking-wider">
-                            Anos de Impacto
-                          </p>
-                          <span className="text-nuca-primary-dark text-3xl font-bold leading-none mt-1">
-                            {institutional.impactYearsLabel}
-                          </span>
-                        </Card>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 w-full max-w-[720px] xl:w-auto xl:max-w-none xl:grid-cols-[repeat(3,minmax(205px,220px))]">
+                        {impactStats.map((stat) => (
+                          <Card
+                            key={stat.label}
+                            variant="impact"
+                            className="w-full h-auto min-h-[136px] border-slate-100 flex flex-col justify-center items-start text-left p-4 md:p-5 xl:p-6"
+                          >
+                            <img src={stat.icon} loading="lazy" decoding="async" className="h-6 w-6 mb-2.5" alt={stat.alt} />
+                            <p className="text-slate-500 font-rubik text-[11px] md:text-xs font-semibold uppercase tracking-wide whitespace-nowrap">
+                              {stat.label}
+                            </p>
+                            <span className="text-nuca-primary-dark text-2xl md:text-[26px] xl:text-[28px] font-bold leading-none mt-1.5 whitespace-nowrap">
+                              {stat.value}
+                            </span>
+                          </Card>
+                        ))}
                       </div>
                     </div>
                   </div>
