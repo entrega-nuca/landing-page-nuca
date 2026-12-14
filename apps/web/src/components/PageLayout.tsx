@@ -4,9 +4,9 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 
 export const PageLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="relative w-full min-h-screen bg-white font-rubik antialiased selection:bg-nuca-secondary selection:text-white">
+  <div className="relative w-full min-h-screen flex flex-col bg-white font-rubik antialiased selection:bg-nuca-secondary selection:text-white">
     <Header />
-    <main>{children}</main>
+    <main className="flex-1 flex flex-col">{children}</main>
     <Footer />
   </div>
 );
@@ -16,12 +16,13 @@ interface PageHeroProps {
   eyebrow: string;
   title: string;
   intro: React.ReactNode;
+  className?: string;
   children?: React.ReactNode;
 }
 
 /** Topo padrão das páginas internas: breadcrumb visível + h1 único + introdução. */
-export const PageHero: React.FC<PageHeroProps> = ({ breadcrumb, eyebrow, title, intro, children }) => (
-  <section className="relative w-full bg-gradient-to-b from-nuca-primary to-nuca-primary-dark pt-[120px] pb-16 md:pb-24 px-6 sm:px-12 md:px-24 overflow-hidden">
+export const PageHero: React.FC<PageHeroProps> = ({ breadcrumb, eyebrow, title, intro, className = '', children }) => (
+  <section className={`relative w-full bg-gradient-to-b from-nuca-primary to-nuca-primary-dark pt-[120px] pb-16 md:pb-24 px-6 sm:px-12 md:px-24 overflow-hidden ${className}`.trim()}>
     <div className="relative z-10 max-w-[1100px] mx-auto">
       <nav aria-label="Breadcrumb" className="mb-8">
         <ol className="flex items-center gap-1.5 text-sm text-white/70 list-none p-0 m-0">
